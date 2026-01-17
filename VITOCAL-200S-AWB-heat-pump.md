@@ -14,10 +14,10 @@ optolink:
 
 mqtt:
   broker:
-    host: 192.168.1.8
+    host:  <REDACTED>
     port: 1883
-    username: viesmann
-    password: viesmann
+    username: <REDACTED>
+    password:  <REDACTED>
   
   clientid: optolink2mqtt
   qos: 0
