@@ -15,6 +15,7 @@ source ~/mydev-venv/bin/activate
 export OPTOLINK2MQTT_CONFIG=/etc/optolink2mqtt.yaml # or wherever you have scp'ed the config file
 
 cd <parent-folder>/viessmann-optolink2mqtt-SAMBA-SHARED
+pip install -r requirements.txt # just to get all dependencies installed
 python -m src.optolink2mqtt.main 
 ```
 
@@ -23,6 +24,7 @@ Of course after first time, you only need the last few steps:
 ```
 export OPTOLINK2MQTT_CONFIG=/etc/optolink2mqtt.yaml # or wherever you have scp'ed the config file
 
+source ~/mydev-venv/bin/activate
 cd <parent-folder>/viessmann-optolink2mqtt-SAMBA-SHARED
 python -m src.optolink2mqtt.main 
 ```
