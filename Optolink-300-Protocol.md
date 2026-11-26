@@ -1,3 +1,7 @@
+This page is just the 1:1 translation from German to English of https://github.com/openv/openv/wiki/Protokoll-300
+
+---
+
 This protocol is supported by newer Vitotronic control units.
 
 Compared to the KW protocol, it offers several advantages:
