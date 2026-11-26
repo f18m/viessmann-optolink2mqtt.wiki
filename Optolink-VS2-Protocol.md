@@ -1,5 +1,12 @@
 This page is just the 1:1 translation from German to English of https://github.com/openv/openv/wiki/Protokoll-300
 
+To understand this document keep in mind that:
+
+* KW protocol = VS1
+* Protocol 300 = VS2
+
+See also https://github.com/sarnau/InsideViessmannVitosoft/blob/main/VitosoftCommunication.md
+
 ---
 
 This protocol is supported by newer Vitotronic control units.
