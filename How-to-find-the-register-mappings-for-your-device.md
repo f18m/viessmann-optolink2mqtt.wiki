@@ -13,7 +13,7 @@ $ optolink2mqtt read-register 0x00F8 8
 or 
 
 ```
-docker run --rm --device=/dev/ttyUSB0 \
+$ docker run --rm --device=/dev/ttyUSB0 \
     ghcr.io/f18m/optolink2mqtt:latest \
     python -m src.main read-register --serial-port /dev/ttyUSB0 0x00F8 8
 ```
