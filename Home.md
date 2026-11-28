@@ -1,6 +1,7 @@
 Welcome to the viessmann-optolink2mqtt wiki!
 
 Documentation pages:
+* [[How to find the register mappings for your device]]
 * [[Optolink VS2 Protocol]]
 
 
