@@ -1,6 +1,4 @@
-# How to find all registers for your Viessmann device
-
-Remember that all the sequence below is a sort of reverse-engineering. There is no garantuee that everything will work fine, you will need to try and experiment a bit!
+> Remember that all the sequence below is a sort of reverse-engineering. There is no garantuee that everything will work fine, you will need to try and experiment a bit!
 
 Steps by step:
 
