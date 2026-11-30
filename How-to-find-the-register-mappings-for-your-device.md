@@ -1,5 +1,8 @@
 > Remember that all the sequence below is a sort of reverse-engineering. There is no garantuee that everything will work fine, you will need to try and experiment a bit!
 
+
+## Manual mapping
+
 Steps by step:
 
 1. Install via Python or docker this project `viessmann-optolink2mqtt`. Check the [README](https://github.com/f18m/viessmann-optolink2mqtt/blob/main/README.md) for more details. 
@@ -84,3 +87,41 @@ etc
 
 5. You can configure such registers in the `registers_poll_list` of viessmann-optolink2mqtt to get them exposed over MQTT / to HomeAssistant.
 
+
+
+## AI-assisted mapping
+
+AI can be a very good assistant for mechanical tasks like reading a register and inspecting its value to see if it makes sense according to its description.
+
+Suggested setup for AI-assisted register mapping is:
+
+1. Grab the [Excel of Viessmann registers](https://github.com/f18m/viessmann-parameters-english/blob/main/Viessmann_Parameter_Adresses_EN_translated.xlsx). This will be the starting point for the AI-assisted research/validation.
+
+2. Define what you want to read/write for your Viessmann device and write down your "register wishlist".
+
+3. Annotate for each register in your wishlist what is the current value shown by the physical display. This will help your AI agent to validate the content of the candidate registers.
+
+4. Make the Raspberry/SingleBoardComputer/whatever-you-use-to-run-optolink2mqtt accessible via SSH passwordless. This requires running an SSH daemon on that Linux and allow an SSH key with e.g. `ssh-copy-id`. There are plenty of references online.
+Stop the optolink2mqtt daemon you're running there, if any. Make sure nothing is using the serial port for communicating with your Viessmann device.
+
+5. Install the optolink2mqtt Python program there. I suggest you to use the [PIP way](https://github.com/f18m/viessmann-optolink2mqtt#pypi-package) cause optolink2mqtt will need to be restarted several times by your AI agent and the Pypi approach is faster than Docker for that use case.
+
+Finally run a prompt like the following one on your agent:
+
+```
+You are a skilled reverse engineer. 
+I need to inspect/validate registers for my Viessmann device <DETAILS ABOUT YOUR DEVICE>.
+This is the list of registers I want to inspect using the https://github.com/f18m/viessmann-optolink2mqtt/ project:
+* <wishlist goes here; for each register specify what's the value you see in the physical display>
+
+I have the register mapping file that should be valid for my device, but be prepared that the mappings it contains might not always be 100% accurate: [path for your downloaded copy of Viessmann registers Excel](https://github.com/f18m/viessmann-parameters-english/blob/main/Viessmann_Parameter_Adresses_EN_translated.xlsx).
+
+Find out which registers really work for my device.
+You can test each register with this procedure:
+1. log over SSH to the device which has a serial port connected to the Viessmann heatpump, using `ssh -i <your-key> <IP-address-of-your-Raspberry/Linux-device>`
+2. use the `source optolink2mqtt-venv/bin/activate && optolink2mqtt read-register --help` to learn how to read a register
+
+You can browse Viessmann forums (https://community.viessmann.de/) to search for additional information.
+```
+
+With approach above I was able to map all registers I needed in a matter of few minutes !!! Amazing!
